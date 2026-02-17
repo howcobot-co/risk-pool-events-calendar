@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Pool & Association Events Calendar 2025-2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --accent: #0f4c81;
+            --highlight: #ff6b35;
+            --success: #16a34a;
+            --warning: #ea580c;
+            --bg: #fafafa;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .controls {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px 14px 48px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.3s ease;
+            background: var(--card);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(15, 76, 129, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--border);
+            background: var(--card);
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            background: rgba(15, 76, 129, 0.05);
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+
+        .stat-number {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .month-section {
+            margin-bottom: 60px;
+            animation: fadeIn 0.6s ease backwards;
+        }
+
+        .month-section:nth-child(1) { animation-delay: 0.1s; }
+        .month-section:nth-child(2) { animation-delay: 0.2s; }
+        .month-section:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .month-header {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 24px;
+        }
+
+        .event-card {
+            background: var(--card);
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            padding: 28px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--accent);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+            border-color: var(--accent);
+        }
+
+        .event-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            gap: 12px;
+        }
+
+        .event-date {
+            background: linear-gradient(135deg, var(--accent), #0a3d6b);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-align: center;
+            min-width: 80px;
+            box-shadow: 0 4px 12px rgba(15, 76, 129, 0.3);
+        }
+
+        .event-priority {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .priority-tier1a {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .priority-tier1b {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .priority-medium {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .event-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .event-org {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .event-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .detail-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .event-description {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .event-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: rgba(15, 76, 129, 0.08);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .event-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .event-link:hover {
+            background: #0a3d6b;
+            transform: translateX(4px);
+        }
+
+        .arrow-icon {
+            transition: transform 0.2s ease;
+        }
+
+        .event-link:hover .arrow-icon {
+            transform: translateX(4px);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .no-results-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .no-results h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Risk Pool Events Calendar</h1>
+            <p class="subtitle">Connect with decision-makers at key conferences & association meetings</p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-number" id="totalEvents">0</div>
+                <div class="stat-label">Total Events</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="tier1Events">0</div>
+                <div class="stat-label">Tier 1 Priority</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="visibleEvents">0</div>
+                <div class="stat-label">Currently Showing</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-box">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Search events, organizations, locations...">
+            </div>
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">All Events</button>
+                <button class="filter-btn" data-filter="tier1a">Tier 1A</button>
+                <button class="filter-btn" data-filter="tier1b">Tier 1B</button>
+                <button class="filter-btn" data-filter="conference">Conferences</button>
+                <button class="filter-btn" data-filter="meeting">Meetings</button>
+            </div>
+        </div>
+
+        <div class="timeline" id="timeline">
+            <!-- Events will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <script>
+        const events = [
+            // March 2025
+            {
+                title: "PRIMA Spring Risk Management Conference",
+                organization: "PRIMA (Public Risk Management Association)",
+                date: "March 10-12, 2025",
+                month: "March 2025",
+                location: "Phoenix, AZ",
+                type: "conference",
+                priority: "tier1b",
+                tags: ["Risk Management", "Claims", "Pool Staff"],
+                description: "Regional conference bringing together risk managers and pool staff. Excellent for networking with decision-makers and showcasing risk control solutions.",
+                link: "https://primacentral.org/resources/events/",
+                audience: "Risk managers, pool staff, claims directors"
+            },
+            {
+                title: "Texas Association of Counties Legislative Conference",
+                organization: "TAC",
+                date: "March 2025",
+                month: "March 2025",
+                location: "Austin, TX",
+                type: "conference",
+                priority: "tier1a",
+                tags: ["County Officials", "Sheriffs", "Risk Pool"],
+                description: "Major gathering of Texas county officials including commissioners, sheriffs, and risk managers. TAC operates a major risk management pool.",
+                link: "https://www.county.org/",
+                audience: "County commissioners, sheriffs, county administrators"
+            },
+
+            // April 2025
+            {
+                title: "NACo Legislative Conference",
+                organization: "NACo (National Association of Counties)",
+                date: "April 5-8, 2025",
+                month: "April 2025",
+                location: "Washington, DC",
+                type: "conference",
+                priority: "tier1a",
+                tags: ["County Officials", "Sheriffs", "National"],
+                description: "Spring conference with county commissioners and sheriffs from across the nation. Key opportunity for national visibility.",
+                link: "https://www.naco.org/events",
+                audience: "County commissioners, sheriffs, county administrators, 2,000+ attendees"
+            },
+            {
+                title: "California State Association of Counties Conference",
+                organization: "CSAC",
+                date: "April 2025",
+                month: "April 2025",
+                location: "Sacramento, CA",
+                type: "conference",
+                priority: "tier1a",
+                tags: ["County Officials", "California", "Sheriffs"],
+                description: "California county officials conference. CA has extensive JPA system for risk pooling.",
+                link: "https://www.counties.org/",
+                audience: "California county officials, sheriffs"
+            },
+
+            // May 2025
+            {
+                title: "Florida Association of Counties Annual Conference",
+                organization: "FAC",
+                date: "May 2025",
+                month: "May 2025",
+                location: "Orlando, FL",
+                type: "conference",
+                priority: "tier1a",
+                tags: ["County Officials", "Florida", "Sheriffs"],
+                description: "Annual conference for Florida county officials. Florida has multiple large risk pools serving counties.",
+                link: "https://www.fl-counties.com/",
+                audience: "Florida county officials, sheriffs, administrators"
+            },
+            {
+                title: "Georgia Association of County Commissioners Spring Conference",
+                organization: "ACCG",
+                date: "May 2025",
+                month: "May 2025",
+                location: "Atlanta, GA",
+                type: "conference",
+                priority: "tier1a",
+                tags: ["County Officials", "Georgia", "Risk Pool"],
+                description: "ACCG operates the ACCG Interlocal Risk Management Agency serving Georgia counties.",
+                link: "https://www.accg.org/",
+                audience: "Georgia county commissioners, sheriffs"
+            },
+
+            // June 2025
+            {
+                title: "AGRiP Annual Conference",
+                organization: "AGRiP (Association of Governmental Risk Pools)",
+                date: "June 8-11, 2025",
+                month: "June 2025",
+                location: "Minneapolis, MN",
+                type: "conference",
+                priority: "tier1b",
+                tags: ["Risk Pools", "Pool Executives", "Claims Directors", "National"],
+                description: "THE premier conference for risk pool executives, claims directors, and governance leaders. Highest concentration of pool decision-makers.",
+                link: "https://www.agrip.org/education/conferences",
+                audience: "Pool executives, claims directors, risk control staff, 400+ attendees"
+            },
+            {
+                title: "PRIMA Annual Conference",
+                organization: "PRIMA (Public Risk Management Association)",
+                date: "June 15-18, 2025",
+                month: "June 2025",
+                location: "Nashville, TN",
+                type: "conference",
+                priority: "tier1b",
+                tags: ["Risk Management", "Pool Staff", "National"],
+                description: "National conference for public risk managers and pool staff. Exhibitor program is highly targeted.",
+                link: "https://conference.primacentral.org/",
+                audience: "Directors of Risk, pool staff, claims leaders, consultants, 800+ attendees"
+            },
+            {
+                title: "National Sheriffs' Association Annual Conference",
+                organization: "NSA",
+                date: "June 21-25, 2025",
+                month: "June 2025",
+                location: "Indianapolis, IN",
+                type: "conference",
+                priority: "tier1a",
+                tags: ["Sheriffs", "Jail Administrators", "National"],
+                description: "Largest gathering of sheriffs and jail administrators. Critical for pilot identification and operational adoption.",
+                link: "https://www.sheriffs.org/",
+                audience: "Sheriffs, jail administrators, correctional staff, 3,000+ attendees"
+            },
+
+            // July 2025
+            {
+                title: "NACo Annual Conference",
+                organization: "NACo (National Association of Counties)",
+                date: "July 11-14, 2025",
+                month: "July 2025",
+                location: "Denver, CO",
+                type: "conference",
+                priority: "tier1a",
+                tags: ["County Officials", "Sheriffs", "National", "MUST ATTEND"],
+                description: "THE HIGHEST PRIORITY EVENT. 3,000+ county officials including commissioners, sheriffs, and administrators. Multiple speaking and exhibitor opportunities.",
+                link: "https://www.naco.org/events/naco-annual-conference-and-exposition",
+                audience: "County commissioners, sheriffs, administrators, 3,000+ attendees"
+            },
+            {
+                title: "American Jail Association Training Conference",
+                organization: "AJA",
+                date: "July 2025",
+                month: "July 2025",
+                location: "TBD",
+                type: "conference",
+                priority: "medium",
+                tags: ["Jail Operations", "Correctional Health", "Training"],
+                description: "Focused on jail operations and correctional healthcare. Strong channel for piloting and operational adoption.",
+                link: "https://www.aja.org/",
+                audience: "Jail administrators, correctional staff"
+            },
+
+            // August 2025
+            {
+                title: "Texas Municipal League Annual Conference",
+                organization: "TML",
+                date: "August 2025",
+                month: "August 2025",
+                location: "San Antonio, TX",
+                type: "conference",
+                priority: "tier1b",
+                tags: ["Municipal", "Risk Pool", "Texas"],
+                description: "TML operates the TML Intergovernmental Risk Pool serving Texas cities and counties.",
+                link: "https://www.tml.org/",
+                audience: "Texas city officials, some county participation"
+            },
+            {
+                title: "North Carolina Association of County Commissioners Conference",
+                organization: "NCACC",
+                date: "August 2025",
+                month: "August 2025",
+                location: "Raleigh, NC",
+                type: "conference",
+                priority: "tier1a",
+                tags: ["County Officials", "North Carolina", "Sheriffs"],
+                description: "Annual conference for North Carolina county officials. NC has active county risk pooling.",
+                link: "https://www.ncacc.org/",
+                audience: "North Carolina county commissioners, sheriffs"
+            },
+
+            // September 2025
+            {
+                title: "AGRiP Fall Education Symposium",
+                organization: "AGRiP",
+                date: "September 2025",
+                month: "September 2025",
+                location: "TBD",
+                type: "conference",
+                priority: "tier1b",
+                tags: ["Risk Pools", "Education", "Training"],
+                description: "Smaller, more focused education event for pool professionals. Good for deeper technical discussions.",
+                link: "https://www.agrip.org/education/conferences",
+                audience: "Pool staff, risk control professionals"
+            },
+            {
+                title: "California Sheriffs' Association Annual Training Conference",
+                organization: "CSA",
+                date: "September 2025",
+                month: "September 2025",
+                location: "San Diego, CA",
+                type: "conference",
+                priority: "tier1a",
+                tags: ["Sheriffs", "California", "Jail Operations"],
+                description: "Major gathering of California sheriffs. CA has the largest jail system and extensive risk pooling.",
+                link: "https://www.calsheriffs.org/",
+                audience: "California sheriffs, jail administrators"
+            },
+
+            // October 2025
+            {
+                title: "Florida Sheriffs Risk Management Fund Annual Meeting",
+                organization: "FSRMF",
+                date: "October 2025",
+                month: "October 2025",
+                location: "Florida",
+                type: "meeting",
+                priority: "tier1a",
+                tags: ["Risk Pool", "Sheriffs", "Florida"],
+                description: "Annual meeting of sheriff-led risk pool serving Florida counties. Direct access to pool leadership.",
+                link: "https://flsheriffs.org/",
+                audience: "Florida sheriffs, pool executives"
+            },
+            {
+                title: "PRIMA Chapter Meetings (Multiple States)",
+                organization: "PRIMA State Chapters",
+                date: "October-November 2025",
+                month: "October 2025",
+                location: "Various",
+                type: "meeting",
+                priority: "medium",
+                tags: ["Regional", "Risk Management", "State Chapters"],
+                description: "State chapter conferences across multiple states. Easier to access and highly targeted by state.",
+                link: "https://primacentral.org/community/chapters/",
+                audience: "State-specific risk managers"
+            },
+
+            // November 2025
+            {
+                title: "Texas County & District Retirement System Conference",
+                organization: "TCDRS",
+                date: "November 2025",
+                month: "November 2025",
+                location: "Austin, TX",
+                type: "conference",
+                priority: "medium",
+                tags: ["Texas", "County Officials"],
+                description: "Retirement system conference attended by county administrators and HR directors.",
+                link: "https://www.tcdrs.org/",
+                audience: "County HR directors, administrators"
+            },
+
+            // December 2025
+            {
+                title: "NLC Congress of Cities",
+                organization: "NLC (National League of Cities)",
+                date: "December 2025",
+                month: "December 2025",
+                location: "TBD",
+                type: "conference",
+                priority: "tier1b",
+                tags: ["Municipal", "City Officials", "National"],
+                description: "NLC-RISC risk consortium members often attend. Opportunity for pool introductions.",
+                link: "https://www.nlc.org/",
+                audience: "City officials, some risk pool participation"
+            },
+
+            // January 2026
+            {
+                title: "AGRiP Leadership Summit",
+                organization: "AGRiP",
+                date: "January 2026",
+                month: "January 2026",
+                location: "TBD",
+                type: "meeting",
+                priority: "tier1b",
+                tags: ["Risk Pools", "Leadership", "Strategy"],
+                description: "Focused leadership event for pool executives and board members. Smaller, strategic discussions.",
+                link: "https://www.agrip.org/education/conferences",
+                audience: "Pool CEOs, board members, senior leadership"
+            },
+
+            // February 2026
+            {
+                title: "County Risk Pool Board Meetings (Quarterly)",
+                organization: "Various State Pools",
+                date: "February 2026",
+                month: "February 2026",
+                location: "Various",
+                type: "meeting",
+                priority: "tier1a",
+                tags: ["Board Meetings", "Governance", "Decision Making"],
+                description: "Many county risk pools have quarterly board meetings in Feb, May, Aug, Nov. Public meeting packets reveal timing and attendance.",
+                link: "Contact individual pools",
+                audience: "Pool board members, executives"
+            },
+
+            // March 2026
+            {
+                title: "National Commission on Correctional Health Care Conference",
+                organization: "NCCHC",
+                date: "March 2026",
+                month: "March 2026",
+                location: "TBD",
+                type: "conference",
+                priority: "medium",
+                tags: ["Correctional Health", "Standards", "Clinical"],
+                description: "Focus on correctional healthcare standards. Good for credibility and clinical workflow alignment.",
+                link: "https://www.ncchc.org/",
+                audience: "Correctional healthcare providers, medical directors"
+            },
+
+            // Webinars and Virtual Events
+            {
+                title: "AGRiP Monthly Webinars",
+                organization: "AGRiP",
+                date: "Monthly (Various)",
+                month: "Ongoing",
+                location: "Virtual",
+                type: "webinar",
+                priority: "medium",
+                tags: ["Education", "Virtual", "Risk Control"],
+                description: "Monthly educational webinars on pooling topics. Opportunity to sponsor and present on jail risk reduction.",
+                link: "https://www.agrip.org/education/webinars",
+                audience: "Pool staff, risk managers (virtual)"
+            }
+        ];
+
+        // Group events by month
+        const eventsByMonth = {};
+        events.forEach(event => {
+            if (!eventsByMonth[event.month]) {
+                eventsByMonth[event.month] = [];
+            }
+            eventsByMonth[event.month].push(event);
+        });
+
+        // Month ordering
+        const monthOrder = [
+            "March 2025", "April 2025", "May 2025", "June 2025", "July 2025", "August 2025",
+            "September 2025", "October 2025", "November 2025", "December 2025",
+            "January 2026", "February 2026", "March 2026", "Ongoing"
+        ];
+
+        function renderEvents(filteredEvents = events, searchTerm = '') {
+            const timeline = document.getElementById('timeline');
+            timeline.innerHTML = '';
+
+            const filteredByMonth = {};
+            filteredEvents.forEach(event => {
+                if (!filteredByMonth[event.month]) {
+                    filteredByMonth[event.month] = [];
+                }
+                filteredByMonth[event.month].push(event);
+            });
+
+            let hasResults = false;
+
+            monthOrder.forEach(month => {
+                if (!filteredByMonth[month] || filteredByMonth[month].length === 0) return;
+                
+                hasResults = true;
+
+                const monthSection = document.createElement('div');
+                monthSection.className = 'month-section';
+                
+                const monthHeader = document.createElement('div');
+                monthHeader.className = 'month-header';
+                monthHeader.textContent = month;
+                
+                const eventsGrid = document.createElement('div');
+                eventsGrid.className = 'events-grid';
+                
+                filteredByMonth[month].forEach(event => {
+                    const card = document.createElement('div');
+                    card.className = 'event-card';
+                    
+                    const priorityClass = event.priority === 'tier1a' ? 'priority-tier1a' : 
+                                        event.priority === 'tier1b' ? 'priority-tier1b' : 
+                                        'priority-medium';
+                    const priorityText = event.priority === 'tier1a' ? 'TIER 1A' : 
+                                       event.priority === 'tier1b' ? 'TIER 1B' : 
+                                       'TARGET';
+                    
+                    card.innerHTML = `
+                        <div class="event-header">
+                            <div class="event-date">${event.date}</div>
+                            <div class="event-priority ${priorityClass}">${priorityText}</div>
+                        </div>
+                        <h3 class="event-title">${event.title}</h3>
+                        <div class="event-org">${event.organization}</div>
+                        <div class="event-details">
+                            <div class="detail-row">
+                                <svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <span>${event.location}</span>
+                            </div>
+                            <div class="detail-row">
+                                <svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                                <span>${event.audience}</span>
+                            </div>
+                        </div>
+                        <div class="event-description">${event.description}</div>
+                        <div class="event-tags">
+                            ${event.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                        <a href="${event.link}" target="_blank" class="event-link">
+                            View Event Details
+                            <svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    `;
+                    
+                    eventsGrid.appendChild(card);
+                });
+                
+                monthSection.appendChild(monthHeader);
+                monthSection.appendChild(eventsGrid);
+                timeline.appendChild(monthSection);
+            });
+
+            if (!hasResults) {
+                timeline.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">🔍</div>
+                        <h3>No events found</h3>
+                        <p>Try adjusting your search or filters</p>
+                    </div>
+                `;
+            }
+
+            updateStats(filteredEvents);
+        }
+
+        function updateStats(filteredEvents) {
+            document.getElementById('totalEvents').textContent = events.length;
+            document.getElementById('tier1Events').textContent = events.filter(e => e.priority === 'tier1a' || e.priority === 'tier1b').length;
+            document.getElementById('visibleEvents').textContent = filteredEvents.length;
+        }
+
+        function filterEvents() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            
+            let filtered = events.filter(event => {
+                const matchesSearch = searchTerm === '' || 
+                    event.title.toLowerCase().includes(searchTerm) ||
+                    event.organization.toLowerCase().includes(searchTerm) ||
+                    event.location.toLowerCase().includes(searchTerm) ||
+                    event.description.toLowerCase().includes(searchTerm) ||
+                    event.tags.some(tag => tag.toLowerCase().includes(searchTerm));
+                
+                const matchesFilter = activeFilter === 'all' || 
+                    event.priority === activeFilter ||
+                    event.type === activeFilter;
+                
+                return matchesSearch && matchesFilter;
+            });
+            
+            renderEvents(filtered, searchTerm);
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', filterEvents);
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                filterEvents();
+            });
+        });
+
+        // Initial render
+        renderEvents();
+    </script>
+</body>
+</html>
